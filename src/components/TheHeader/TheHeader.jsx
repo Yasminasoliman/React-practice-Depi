@@ -1,12 +1,21 @@
 import "./TheHeader.css";
+import { useEffect } from "react";
 
-function TheHeader() {
+function TheHeader({ headerLinks }) {
+  useEffect(() => {
+    console.log("TheHeader useEffect");
+    return () => console.log("removed TheHeader");
+  }, []);
   return (
     <header>
       <nav>
-        <li>Home</li>
-        <li>About</li>
-        <li>Contact Us</li>
+        <ul>
+          {headerLinks.map(({ title, path }) => (
+            <li key={path}>
+              <a href={path}>{title}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   );
